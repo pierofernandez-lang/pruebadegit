@@ -19,7 +19,8 @@ from graficos import (
     grafico_categorias,
     grafico_total_estudiantes,
     grafico_total_apoderados,
-    grafico_correos
+    grafico_correos,
+    grafico_convivencia
 )
 
 app = Flask(__name__)
@@ -56,6 +57,7 @@ def dashboard():
     grafico5 = grafico_total_estudiantes(datos).to_html(full_html=False, include_plotlyjs=False)
     grafico6 = grafico_total_apoderados(datos).to_html(full_html=False, include_plotlyjs=False)
     grafico7 = grafico_correos(datos).to_html(full_html=False, include_plotlyjs=False)
+    grafico8 = grafico_convivencia(datos).to_html(full_html=False, include_plotlyjs=False)
 
     return render_template(
         "dashboard.html",
@@ -69,7 +71,7 @@ def dashboard():
         total_institucionales=total_institucionales,
         grafico1=grafico1, grafico2=grafico2, grafico3=grafico3,
         grafico4=grafico4, grafico5=grafico5, grafico6=grafico6,
-        grafico7=grafico7
+        grafico7=grafico7, grafico8=grafico8
     )
 
 if __name__ == "__main__":

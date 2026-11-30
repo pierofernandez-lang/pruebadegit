@@ -110,26 +110,25 @@ def analizar_soporte_convivencia(dataframe):
     try:
         df = pd.DataFrame(dataframe) if isinstance(dataframe, list) else dataframe
         
-        if not isinstance(df, pd.DataFrame) or df.empty or df.shape[1] <= 10:
-            raise ValueError("Datos inválidos, vacíos o con menos de 11 columnas.")
-
+        if not isinstance(df, pd.DataFrame) or df.empty or df.shape[1] <= 5:
+            raise ValueError("Datos inválidos, vacíos o con menos de 6 columnas.")
 
         def categorizar(valor):
             texto = "" if pd.isna(valor) else str(valor).lower().strip()
-            if any(p in texto for p in ['madre y hermanos', 'padre y hermanos', 'padres']):
+            texto = texto.replace('á', 'a').replace('é', 'e').replace('í', 'i').replace('ó', 'o').replace('ú', 'u')
+
+            if any(p in texto for p in ['madre', 'mama', 'padre', 'papa', 'padres', 'herman']):
                 return 'Núcleo Familiar Directo'
-            if any(p in texto for p in ['abuelos', 'tios', 'tíos']):
+            if any(p in texto for p in ['abuel', 'tio', 'tia', 'prim']):
                 return 'Familia Extendida'
-            return 'Estudiante Independiente / Solo' if 'solo' in texto else 'Otros / No especificado'
+            return 'Estudiante Independiente / Solo' if 'solo' in texto or 'sola' in texto else 'Otros / No especificado'
 
-
-        categorias = df.iloc[:, 10].apply(categorizar)
+        categorias = df.iloc[:, 5].apply(categorizar)
         resumen = (categorias.value_counts(normalize=True) * 100).round(2).reset_index()
         resumen.columns = cols_salida
         
         print(resumen)
         return resumen
-
 
     except Exception as e:
         print(f"Error en analizar_soporte_convivencia: {e}")

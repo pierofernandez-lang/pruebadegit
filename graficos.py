@@ -45,7 +45,7 @@ def grafico_dona(datos):
     fig.update_layout(title="2. Distribución porcentual por tipo", template="plotly_white", height=400)
     return fig
 
-# 3. GRÁFICO DE BARRAS: COMENTARIOS CRÍTICOS VS SOPORTE FAMILIAR NúCLEO
+# 3. GRÁFICO DE BARRAS: COMENTARIOS CRÍTICOS VS SOPORTE FAMILIAR NÚCLEO
 def grafico_comentarios(datos):
     criticos_df = analizar_comentarios_criticos(datos)
     conteo_criticos = len(criticos_df) if isinstance(criticos_df, pd.DataFrame) else 0
@@ -67,7 +67,6 @@ def grafico_comentarios(datos):
         margin=dict(l=40, r=40, t=60, b=80)
     )
     return fig
-
 
 # 4. GRÁFICO DE DONA: VULNERABILIDAD Y CONECTIVIDAD
 def grafico_categorias(datos):
@@ -94,12 +93,11 @@ def grafico_total_apoderados(datos):
     fig.update_layout(height=200, template="plotly_white")
     return fig
 
+# 7. VOLUMEN DE CUENTAS INSTITUCIONALES
 def grafico_correos(datos):
-    # Convertimos los datos a DataFrame para mantener la compatibilidad con el índice 10
     df_datos = pd.DataFrame(datos)
     resumen_dicc = agrupar_correos_institucionales(df_datos)
     
-    # Extraemos las claves y valores correctamente desde el diccionario
     etiquetas = list(resumen_dicc.keys())
     valores = list(resumen_dicc.values())
 
@@ -118,11 +116,35 @@ def grafico_correos(datos):
         height=400
     )
     return fig
+
+# 8. GRÁFICO DE DONA: ESTRUCTURA FAMILIAR Y CONVIVENCIA
+def grafico_convivencia(datos):
+    convivencia_df = analizar_soporte_convivencia(datos)
+    
+    if not convivencia_df.empty and 'Estructura_Hogar' in convivencia_df.columns:
+        etiquetas = convivencia_df['Estructura_Hogar'].tolist()
+        valores = convivencia_df['Porcentaje (%)'].tolist()
+    else:
+        etiquetas = ["Sin datos"]
+        valores = [100]
+
+    fig = go.Figure()
+    fig.add_trace(go.Pie(
+        labels=etiquetas,
+        values=valores,
+        hole=0.60,
+        marker=dict(colors=colores)
+    ))
+    fig.update_layout(
+        title="5. Estructura Familiar y Convivencia (%)",
+        template="plotly_white",
+        height=400
+    )
+    return fig
+
 if __name__ == "__main__":
-    # 1. Obtener los datos desde Google Sheets
     datos = obtener_datos()
 
-    # 2. Llamar a las funciones y mostrar cada gráfico
     grafico_barras(datos).show()
     grafico_dona(datos).show()
     grafico_comentarios(datos).show()
@@ -130,3 +152,4 @@ if __name__ == "__main__":
     grafico_total_estudiantes(datos).show()
     grafico_total_apoderados(datos).show()
     grafico_correos(datos).show()
+    grafico_convivencia(datos).show()

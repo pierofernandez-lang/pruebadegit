@@ -49,10 +49,7 @@
             transition: background 0.3s ease, color 0.3s ease;
         }
 
-        .contenedor-principal {
-            max-width: 1440px;
-            margin: 0 auto;
-        }
+        .contenedor-principal { max-width: 1440px; margin: 0 auto; }
 
         .header-dashboard {
             margin-bottom: 30px;
@@ -67,52 +64,13 @@
             gap: 20px;
         }
 
-        .header-izquierda {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-        }
-
-        .header-derecha {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .contenedor-logo {
-            width: 280px;
-            height: 62px;
-            display: flex;
-            align-items: center;
-        }
-
-        .header-dashboard img {
-            height: 62px;
-            width: 100%;
-            object-fit: contain;
-            object-position: left center;
-        }
-
-        .titulo-grupo {
-            border-left: 2px solid rgba(255, 255, 255, 0.25);
-            padding-left: 22px;
-        }
-
-        .titulo-grupo h2 {
-            color: #ffffff;
-            font-size: 1.45rem;
-            font-weight: 800;
-            margin: 0;
-            letter-spacing: -0.3px;
-        }
-
-        .titulo-grupo p {
-            color: #bfdbfe;
-            font-size: 0.85rem;
-            margin: 4px 0 0 0;
-            font-weight: 500;
-        }
+        .header-izquierda { display: flex; align-items: center; gap: 22px; }
+        .header-derecha { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .contenedor-logo { width: 280px; height: 62px; display: flex; align-items: center; }
+        .header-dashboard img { height: 62px; width: 100%; object-fit: contain; object-position: left center; }
+        .titulo-grupo { border-left: 2px solid rgba(255, 255, 255, 0.25); padding-left: 22px; }
+        .titulo-grupo h2 { color: #ffffff; font-size: 1.45rem; font-weight: 800; margin: 0; letter-spacing: -0.3px; }
+        .titulo-grupo p { color: #bfdbfe; font-size: 0.85rem; margin: 4px 0 0 0; font-weight: 500; }
         .btn-tema {
             background: rgba(255, 255, 255, 0.16);
             border: 1px solid rgba(255, 255, 255, 0.28);
@@ -129,17 +87,10 @@
             backdrop-filter: blur(8px);
             transition: all 0.2s ease;
         }
-
-        .btn-tema:hover {
-            background: rgba(255, 255, 255, 0.28);
-            transform: translateY(-1px);
-        }
+        .btn-tema:hover { background: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
 
         .punto-vivo {
-            width: 9px;
-            height: 9px;
-            background-color: #34d399;
-            border-radius: 50%;
+            width: 9px; height: 9px; background-color: #34d399; border-radius: 50%;
             box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.3);
         }
 
@@ -160,137 +111,40 @@
             overflow: hidden;
             transition: all 0.25s ease;
         }
-
-        .tarjeta-kpi::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: var(--secondary);
-        }
-
+        .tarjeta-kpi::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--secondary); }
         .tarjeta-kpi:nth-child(4)::before { background: var(--accent-purple); }
         .tarjeta-kpi:nth-child(5)::before { background: var(--accent-red); }
         .tarjeta-kpi:nth-child(6)::before { background: var(--accent-emerald); }
+        .tarjeta-kpi:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
 
-        .tarjeta-kpi:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .kpi-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-
-        .tarjeta-kpi h4 {
-            margin: 0;
-            color: var(--text-muted);
-            font-size: 0.74rem;
-            text-transform: uppercase;
-            letter-spacing: 0.7px;
-            font-weight: 700;
-        }
-
-        .kpi-icono {
-            font-size: 1.15rem;
-            background: var(--icon-bg);
-            width: 34px;
-            height: 34px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            transition: background 0.3s ease;
-        }
-
+        .kpi-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+        .tarjeta-kpi h4 { margin: 0; color: var(--text-muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.7px; font-weight: 700; }
+        .kpi-icono { font-size: 1.15rem; background: var(--icon-bg); width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 10px; transition: background 0.3s ease; }
         .tarjeta-kpi:nth-child(5) .kpi-icono { background: rgba(239, 68, 68, 0.15); }
         .tarjeta-kpi:nth-child(6) .kpi-icono { background: rgba(16, 185, 129, 0.15); }
-
-        .tarjeta-kpi .numero {
-            font-size: 2.25rem;
-            font-weight: 800;
-            color: var(--text-dark);
-            line-height: 1.1;
-            letter-spacing: -0.5px;
-        }
-
+        .tarjeta-kpi .numero { font-size: 2.25rem; font-weight: 800; color: var(--text-dark); line-height: 1.1; letter-spacing: -0.5px; }
         .tarjeta-kpi:nth-child(5) .numero { color: #ef4444; }
 
         .contenedor-pestanas {
-            position: sticky;
-            top: 16px;
-            z-index: 100;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 34px;
-            background: rgba(23, 37, 84, 0.92);
-            backdrop-filter: blur(12px);
-            padding: 8px;
-            border-radius: 16px;
-            width: fit-content;
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            position: sticky; top: 16px; z-index: 100; display: flex; flex-wrap: wrap; gap: 8px;
+            margin-bottom: 34px; background: rgba(23, 37, 84, 0.92); backdrop-filter: blur(12px);
+            padding: 8px; border-radius: 16px; width: fit-content;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.35); border: 1px solid rgba(255, 255, 255, 0.15);
         }
+        .boton-pestana { background: transparent; border: none; padding: 11px 22px; font-family: inherit; font-size: 0.88rem; font-weight: 600; color: rgba(255, 255, 255, 0.8); cursor: pointer; border-radius: 11px; transition: all 0.2s ease; }
+        .boton-pestana:hover { color: #ffffff; background: rgba(255, 255, 255, 0.14); }
+        .boton-pestana.activa { background: #ffffff; color: var(--primary); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
 
-        .boton-pestana {
-            background: transparent;
-            border: none;
-            padding: 11px 22px;
-            font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: rgba(255, 255, 255, 0.8);
-            cursor: pointer;
-            border-radius: 11px;
-            transition: all 0.2s ease;
-        }
-
-        .boton-pestana:hover {
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.14);
-        }
-
-        .boton-pestana.activa {
-            background: #ffffff;
-            color: var(--primary);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        .contenido-pestana {
-            display: block;
-            margin-bottom: 42px;
-            scroll-margin-top: 90px;
-        }
-
-        .encabezado-seccion {
-            margin-bottom: 18px;
-            padding-left: 14px;
-            border-left: 4px solid var(--secondary);
-        }
-
-        .encabezado-seccion h3 {
-            margin: 0;
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        .encabezado-seccion p {
-            margin: 3px 0 0 0;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
+        .contenido-pestana { display: block; margin-bottom: 42px; scroll-margin-top: 90px; }
+        .encabezado-seccion { margin-bottom: 18px; padding-left: 14px; border-left: 4px solid var(--secondary); }
+        .encabezado-seccion h3 { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--text-dark); }
+        .encabezado-seccion p { margin: 3px 0 0 0; font-size: 0.85rem; color: var(--text-muted); }
 
         .grid-graficos {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+            grid-template-columns: 1fr 1fr;
             gap: 24px;
+            width: 100%;
         }
 
         .contenedor-grafico {
@@ -304,12 +158,11 @@
             min-width: 0;
             transition: all 0.25s ease;
         }
-
         .contenedor-grafico .plotly-graph-div { width: 100% !important; }
         .contenedor-grafico:hover { box-shadow: var(--shadow-hover); }
         .ancho-completo { grid-column: 1 / -1; }
 
-        @media (max-width: 600px) {
+        @media (max-width: 900px) {
             body { padding: 18px; }
             .grid-graficos { grid-template-columns: 1fr; }
         }
@@ -422,6 +275,9 @@
                 <div class="contenedor-grafico">
                     {{ grafico4 | safe }}
                 </div>
+                <div class="contenedor-grafico ancho-completo">
+                    {{ grafico8 | safe }}
+                </div>
             </div>
         </div>
 
@@ -439,7 +295,6 @@
         </div>
 
     </div>
-
     <script>
         function irASeccion(evt, idSeccion) {
             var botones = document.getElementsByClassName("boton-pestana");
