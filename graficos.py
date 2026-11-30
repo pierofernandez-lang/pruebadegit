@@ -50,27 +50,24 @@ def grafico_comentarios(datos):
     criticos_df = analizar_comentarios_criticos(datos)
     conteo_criticos = len(criticos_df) if isinstance(criticos_df, pd.DataFrame) else 0
 
-    convivencia_df = analizar_soporte_convivencia(datos)
-    conteo_convivencia = 0
-    if not convivencia_df.empty and 'Estructura_Hogar' in convivencia_df.columns:
-        fila_nucleo = convivencia_df[convivencia_df['Estructura_Hogar'] == 'Núcleo Familiar Directo']
-        if not fila_nucleo.empty:
-            conteo_convivencia = fila_nucleo['Porcentaje (%)'].values[0]
+    # Calculamos los estudiantes aptos restando los críticos del total
+    total_estudiantes = len(datos) if datos is not None else 0
+    conteo_aptos = max(0, total_estudiantes - conteo_criticos)
 
-    categorias_analisis = ["Estudiantes Críticos (Cant.)", "Núcleo Familiar Directo (%)"]
-    valores = [conteo_criticos, conteo_convivencia]
+    categorias_analisis = ["Estudiantes Críticos", "Estudiantes Aptos"]
+    valores = [conteo_criticos, conteo_aptos]
 
     fig = go.Figure()
     fig.add_trace(go.Bar(x=categorias_analisis, y=valores, marker_color="#10B981", text=valores, textposition="auto"))
-    # SE AGREGA MARGEN PREVENTIVO TAMBIÉN AQUÍ
     fig.update_layout(
-        title="3. Análisis de Comentarios Críticos y Convivencia", 
+        title="3. Análisis de Estudiantes Críticos y Estudiantes Aptos", 
         template="plotly_white", 
         height=400,
         autosize=True,
         margin=dict(l=40, r=40, t=60, b=80)
     )
     return fig
+
 
 # 4. GRÁFICO DE DONA: VULNERABILIDAD Y CONECTIVIDAD
 def grafico_categorias(datos):

@@ -55,25 +55,28 @@ def analizar_vulnerabilidad_conectividad(datos):
   print(' 📊 FUNCIÓN 2: CLASIFICACIÓN DE ALTA VULNERABILIDAD DIGITAL')
   print('=' * 60)
 
-  # Convertimos los datos a un DataFrame temporal para usar las posiciones fijas de tu Apps Script
   df_temp = pd.DataFrame(datos)
   vulnerables = []
 
   for idx, row in df_temp.iterrows():
-    # Sincronizado restando 1 a las columnas correspondientes de tu Apps Script
-    internet = str(row.iloc).lower()
-    pc = str(row.iloc).lower()
-    alumno = row.iloc if pd.notna(row.iloc) else 'Desconocido'
+    # Índices exactos según tu Apps Script (columna - 1):
+    # Col 2 -> iloc[1] (Estudiante) | Col 7 -> iloc[6] (PC) | Col 8 -> iloc[7] (Internet)
+    alumno = row.iloc[1] if pd.notna(row.iloc[1]) else 'Desconocido'
+    pc = str(row.iloc[6]).lower()
+    internet = str(row.iloc[7]).lower()
 
-    # Evaluamos condiciones desfavorables combinadas
+    # Evaluamos las opciones exactas de tu Google Form
     es_net_debil = (
-        'inalámbrico' in internet or 'móvil' in internet or 'datos' in internet
+        'no tiene internet' in internet
+        or 'datos móviles' in internet
+        or 'inalámbrico' in internet
     )
-    es_pc_compartida = 'comparte' in pc or 'no' in pc
+    es_pc_debil = 'no cuenta' in pc or 'comparte' in pc
 
-    if es_net_debil and es_pc_compartida:
+    # Basta con que tenga carencia de red O de equipo (o ambas) para ser vulnerable
+    if es_net_debil or es_pc_debil:
       vulnerables.append(
-          {'estudiante': alumno, 'internet': row.iloc, 'pc': row.iloc}
+          {'estudiante': alumno, 'internet': row.iloc[7], 'pc': row.iloc[6]}
       )
 
   pct_vulnerabilidad = (
@@ -85,15 +88,19 @@ def analizar_vulnerabilidad_conectividad(datos):
   )
 
   if vulnerables:
-    print('\nLista de alumnos con conexión inestable y equipo compartido:')
+    print('\nLista de alumnos con vulnerabilidad digital:')
     for v in vulnerables:
-      print(f" 🔴 Alumno: {v['estudiante']} | Red: {v['internet']}")
+      print(
+          f" 🔴 Alumno: {v['estudiante']} | Red: {v['internet']} | PC:"
+          f" {v['pc']}"
+      )
   else:
     print(
-        ' ✅ Todos los estudiantes cuentan con infraestructuras estables o'
+        ' ✅ Todos los estudiantes cuentan con infraestructuras estables y'
         ' exclusivas.'
     )
   return vulnerables
+
 
 
 def analizar_soporte_convivencia(dataframe):
